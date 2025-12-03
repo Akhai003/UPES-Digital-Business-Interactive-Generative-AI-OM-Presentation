@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OM Group 2 - Unit 3</title>
+    <!-- Importing Professional Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- 1. CORE VARIABLES --- */
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #deff9a;
+            --dark: #050505;
+            --glass-bg: rgba(20, 20, 20, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-main: #ffffff;
+            --text-sub: #e0e0e0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--dark);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Open Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px; /* Enhanced depth */
+            color: var(--text-main);
+        }
+
+        /* --- 2. ANIMATED BACKGROUND --- */
+        .background-grid {
+            position: absolute;
+            width: 200vw;
+            height: 200vh;
+            background-image: 
+                linear-gradient(rgba(0, 242, 254, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: rotateX(45deg) translateY(-50%);
+            animation: gridMove 20s linear infinite;
+            z-index: -2;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
+        }
+
+        @keyframes gridMove {
+            0% { transform: rotateX(45deg) translateY(0); }
+            100% { transform: rotateX(45deg) translateY(60px); }
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            z-index: -1;
+            transition: transform 0.2s ease-out; /* For slight mouse movement */
+        }
+        .orb-1 { top: -10%; left: 10%; width: 500px; height: 500px; background: var(--primary); }
+        .orb-2 { bottom: -10%; right: 10%; width: 600px; height: 600px; background: var(--secondary); }
+
+        /* --- 3. PRESENTATION CONTAINER (With Parallax Tilt) --- */
+        .presentation-wrapper {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out; /* Smooth tilt */
+        }
+
+        .slide-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            padding: 60px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            
+            /* Cinematic Zoom Transition */
+            opacity: 0;
+            visibility: hidden;
+            transform: translateZ(-200px) scale(0.8);
+            filter: blur(20px);
+            transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .slide-container.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateZ(0) scale(1);
+            filter: blur(0px);
+            z-index: 10;
+        }
+
+        /* Staggered Content Entrance */
+        .slide-container.active h1, 
+        .slide-container.active h2, 
+        .slide-container.active .content-area {
+            animation: contentFadeUp 1s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+        
+        .slide-container.active h2 { animation-delay: 0.1s; }
+        .slide-container.active .content-area { animation-delay: 0.2s; }
+
+        @keyframes contentFadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 4. TEXT STYLING & HOVER EFFECTS --- */
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            cursor: default;
+        }
+
+        h1 {
+            font-size: 80px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a5f3fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+        }
+
+        /* Heading Hover Effect */
+        h1:hover {
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+        }
+
+        h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        h2:hover {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+
+        h2 span {
+            font-size: 28px;
+            color: var(--dark);
+            background: var(--primary);
+            width: 50px; 
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px var(--primary);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        h2:hover span {
+            transform: rotate(360deg) scale(1.1);
+            background: var(--accent);
+        }
+
+        h3 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .tile:hover h3, .two-column > div:hover h3 {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        /* Content Hover Effects */
+        p, li {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--text-sub);
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        li {
+            padding-left: 10px;
+            border-left: 3px solid transparent;
+        }
+
+        li:hover {
+            color: #fff;
+            padding-left: 20px;
+            border-left-color: var(--primary);
+            background: linear-gradient(90deg, rgba(255,255,255,0.05), transparent);
+        }
+
+        /* --- 5. BOXES & CARDS --- */
+        
+        /* Team Card Styling */
+        .team-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            width: 100%;
+        }
+
+        .team-member-card {
+            background: rgba(255,255,255,0.03);
+            padding: 30px 40px;
+            border-radius: 16px;
+            border-left: 5px solid var(--secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .team-member-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: rgba(255,255,255,0.1);
+            border-left-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5), 0 0 20px rgba(0, 242, 254, 0.2);
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .member-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 26px;
+            color: #fff;
+        }
+
+        .member-id {
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            font-size: 22px;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        /* Generic Tiles */
+        .tile, .two-column.tiled > div {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 35px;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tile:hover, .two-column.tiled > div:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 242, 254, 0.15);
+        }
+
+        /* Layouts */
+        .content-area { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .two-column.tiled { align-items: stretch; }
+        .tiled-content { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; height: 100%; }
+
+        /* Images */
+        .image-wrapper {
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .image-wrapper:hover img { transform: scale(1.1); filter: brightness(1.2); }
+
+        /* Charts */
+        .chart-container { width: 90%; margin: 0 auto; }
+        .bar { display: flex; align-items: center; margin-bottom: 30px; }
+        .bar-label { flex: 0 0 180px; text-align: right; margin-right: 25px; font-weight: 600; font-size: 20px; }
+        .bar-track { flex-grow: 1; background: rgba(255,255,255,0.1); height: 40px; border-radius: 30px; overflow: hidden; }
+        .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--secondary), var(--primary)); transition: width 1.5s ease; box-shadow: 0 0 15px var(--secondary); }
+
+        /* Full Background Image Class (For Slide 1) */
+        .full-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover !important; background-position: center !important;
+            z-index: -1; opacity: 0.5;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+
+        /* Controls */
+        .controls { position: absolute; bottom: 30px; right: 40px; display: flex; gap: 15px; z-index: 100; }
+        .nav-btn {
+            background: rgba(255,255,255,0.1); color: #fff; width: 50px; height: 50px;
+            border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: 0.3s; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px);
+        }
+        .nav-btn:hover { background: var(--primary); color: #000; transform: scale(1.1); box-shadow: 0 0 20px var(--primary); }
+        .progress-bar { position: absolute; bottom: 0; left: 0; height: 4px; background: linear-gradient(90deg, var(--secondary), var(--primary), var(--accent)); width: 0%; transition: width 0.4s ease; z-index: 100; box-shadow: 0 -2px 10px var(--primary); }
+        
+        .formula-box {
+            background: rgba(0,0,0,0.2); border-left: 4px solid var(--secondary);
+            padding: 20px; margin: 20px 0; text-align: center; font-size: 22px;
+            transition: 0.3s; font-family: 'Open Sans', sans-serif;
+        }
+        .tile:hover .formula-box { background: rgba(0, 242, 254, 0.1); border-left-color: var(--accent); }
+
+    </style>
+</head>
+<body>
+
+<div class="background-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="presentation-wrapper" id="wrapper">
+
+    <!-- SLIDE 1: MAIN TITLE -->
+    <div class="slide-container active" id="slide1">
+        <div class="full-bg" style="background: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');"></div>
+        <div class="content-area" style="text-align: center; position: relative; z-index: 2;">
+            <h1 style="font-size: 90px;">Unit 3: <br><span>Facility Location</span> & Layout</h1>
+            <p style="font-size: 26px; margin-top: 30px; color: #fff; text-shadow: 0 4px 10px rgba(0,0,0,0.5);">Strategic Parameters, Production Systems & Operations</p>
+            <div style="margin-top: 60px; display: inline-block; padding: 12px 40px; border: 1px solid var(--primary); border-radius: 50px; color: var(--primary); background: rgba(0,242,254,0.05); backdrop-filter: blur(5px); cursor: pointer;" onclick="nextSlide()">
+                Start Presentation <i class="fa-solid fa-arrow-right" style="margin-left: 10px;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: TEAM DETAILS -->
+    <div class="slide-container" id="slide2">
+        <div class="content-area" style="justify-content: flex-start; padding-top: 40px;">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h1>OM Group 2</h1>
+                <p style="font-size: 32px; color: var(--secondary); font-weight: 600;">Topic - Unit 3</p>
+            </div>
+            
+            <div class="team-list">
+                <div class="team-member-card">
+                    <span class="member-name">Vansh Mehta</span>
+                    <span class="member-id">590019192</span>
+                </div>
+                <div class="team-member-card">
+                    <span class="member-name">Giriraj Agarwal</span>
+                    <span class="member-id">590015310</span>
+                </div>
+                <div class="team-member-card">
+                    <span class="member-name">Divyansh Gupta</span>
+                    <span class="member-id">590013621</span>
+                </div>
+                <div class="team-member-card">
+                    <span class="member-name">Akkshhej Rawatt</span>
+                    <span class="member-id">590016585</span>
+                </div>
+                <div class="team-member-card" style="grid-column: span 2; justify-self: center; width: 60%;">
+                    <span class="member-name">Akshat Kashyap</span>
+                    <span class="member-id">590014684</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: Parameters -->
+    <div class="slide-container">
+        <h2>Location Parameters <span><i class="fa-solid fa-map-location-dot"></i></span></h2>
+        <div class="content-area">
+            <div class="two-column tiled">
+                <div>
+                    <h3><i class="fa-solid fa-calculator"></i> Quantitative Factors</h3>
+                    <p>Measurable costs impacting the bottom line.</p>
+                    <ul>
+                        <li>Labor Costs (Wages, Benefits)</li>
+                        <li>Transportation (Raw materials vs. Market)</li>
+                        <li>Utilities & Taxes (Rates, Incentives)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3><i class="fa-solid fa-people-group"></i> Qualitative Factors</h3>
+                    <p>Intangible aspects for long-term viability.</p>
+                    <ul>
+                        <li>Labor Skills Availability</li>
+                        <li>Quality of Life (Housing, Schools)</li>
+                        <li>Community Attitude (Support vs. NIMBY)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: Core Layouts -->
+    <div class="slide-container">
+        <h2>Core Layout Types <span><i class="fa-solid fa-layer-group"></i></span></h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div style="font-size: 40px; color: var(--secondary); margin-bottom: 20px;"><i class="fa-solid fa-industry"></i></div>
+                    <h3>Product Layout</h3>
+                    <p>Sequential arrangement for high-volume, standardized production (Assembly Line).</p>
+                </div>
+                <div class="tile">
+                    <div style="font-size: 40px; color: var(--secondary); margin-bottom: 20px;"><i class="fa-solid fa-gears"></i></div>
+                    <h3>Process Layout</h3>
+                    <p>Functional grouping of similar machines for low-volume, high-variety (Job Shop).</p>
+                </div>
+                <div class="tile">
+                    <div style="font-size: 40px; color: var(--secondary); margin-bottom: 20px;"><i class="fa-solid fa-anchor"></i></div>
+                    <h3>Fixed-Position</h3>
+                    <p>Product remains stationary while workers and equipment move to it (Shipbuilding).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: Comparison -->
+    <div class="slide-container">
+        <h2>Product vs. Process Layout <span><i class="fa-solid fa-scale-balanced"></i></span></h2>
+        <div class="content-area">
+            <div class="two-column tiled">
+                <div>
+                    <h3><i class="fa-solid fa-arrows-spin"></i> Flexibility</h3>
+                    <ul>
+                        <li><strong>Process Layout:</strong> High flexibility. Adapts to custom orders and volume changes easily.</li>
+                        <li><strong>Product Layout:</strong> Low flexibility. Rigid design; costly to reconfigure.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3><i class="fa-solid fa-gauge-high"></i> Efficiency</h3>
+                    <ul>
+                        <li><strong>Process Layout:</strong> Lower efficiency. Higher WIP inventory and backtracking.</li>
+                        <li><strong>Product Layout:</strong> High efficiency. Reduced handling, fast processing.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: Planning -->
+    <div class="slide-container">
+        <h2>Layout Planning Systems <span><i class="fa-solid fa-ruler-combined"></i></span></h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <h3>Systematic Layout Planning (SLP)</h3>
+                    <p>A structured approach by Richard Muther involving:</p>
+                    <ul style="margin-top: 20px;">
+                        <li><i class="fa-solid fa-check" style="color:var(--accent)"></i> P-Q Analysis (Product & Quantity)</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--accent)"></i> Flow of Materials Analysis</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--accent)"></i> Relationship Chart (REL)</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--accent)"></i> Space Utilization Optimization</li>
+                    </ul>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Blueprint">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: Service -->
+    <div class="slide-container">
+        <h2>Service Layouts <span><i class="fa-solid fa-store"></i></span></h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1567958451986-2de427a4a0be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Retail">
+                </div>
+                <div>
+                    <h3>Focus: Customer Flow</h3>
+                    <p>Unlike manufacturing, service layouts prioritize the movement of people.</p>
+                    <div class="tile" style="margin-top: 20px;">
+                        <h3>Servicescapes</h3>
+                        <p style="font-size: 18px;">The physical environment (lighting, music, scent) dramatically affects customer behavior and perception.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: Line Balancing -->
+    <div class="slide-container">
+        <h2>Assembly Line Balancing <span><i class="fa-solid fa-stopwatch"></i></span></h2>
+        <div class="content-area">
+            <div class="two-column tiled">
+                <div>
+                    <h3>The Objective</h3>
+                    <p>Assigning tasks to workstations so that each has approximately equal time requirements.</p>
+                    <p><strong>Goal:</strong> Minimize idle time (balance delay) and maximize efficiency.</p>
+                </div>
+                <div>
+                    <h3>Key Concepts</h3>
+                    <ul style="margin-top: 20px;">
+                        <li><strong>Cycle Time:</strong> Max time allowed per unit.</li>
+                        <li><strong>Workstation:</strong> Physical task area.</li>
+                        <li><strong>Precedence:</strong> Mandatory task sequence.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: Formulas -->
+    <div class="slide-container">
+        <h2>Line Balancing Formulas <span><i class="fa-solid fa-calculator"></i></span></h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="tile">
+                    <h3>Cycle Time (C)</h3>
+                    <div class="formula-box">
+                        <strong>C = Production Time / Output</strong>
+                    </div>
+                    <p>Determines the "heartbeat" or pace of the line.</p>
+                </div>
+                <div class="tile">
+                    <h3>Efficiency (%)</h3>
+                    <div class="formula-box">
+                         <strong>E = ∑ Task Times / (N × C)</strong>
+                    </div>
+                    <p>Ratio of actual productive work to total available time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: Charts -->
+    <div class="slide-container">
+        <h2>Efficiency by Layout <span><i class="fa-solid fa-chart-simple"></i></span></h2>
+        <div class="content-area">
+            <div class="chart-container">
+                <div class="bar">
+                    <div class="bar-label">Product Layout</div>
+                    <div class="bar-track"><div class="bar-fill" data-width="95%"></div></div>
+                    <span style="margin-left: 15px; font-weight: bold;">95%</span>
+                </div>
+                <div class="bar">
+                    <div class="bar-label">Cellular Layout</div>
+                    <div class="bar-track"><div class="bar-fill" data-width="80%"></div></div>
+                    <span style="margin-left: 15px; font-weight: bold;">80%</span>
+                </div>
+                <div class="bar">
+                    <div class="bar-label">Process Layout</div>
+                    <div class="bar-track"><div class="bar-fill" data-width="60%"></div></div>
+                    <span style="margin-left: 15px; font-weight: bold;">60%</span>
+                </div>
+                <div class="bar">
+                    <div class="bar-label">Fixed Position</div>
+                    <div class="bar-track"><div class="bar-fill" data-width="40%"></div></div>
+                    <span style="margin-left: 15px; font-weight: bold;">40%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: Summary -->
+    <div class="slide-container">
+        <h2>Summary <span><i class="fa-solid fa-list-check"></i></span></h2>
+        <div class="content-area">
+            <div class="two-column tiled">
+                <div>
+                    <h3><i class="fa-solid fa-chess"></i> Strategic</h3>
+                    <p>Location and Layout are fixed-cost heavy, long-term decisions. They set the ceiling for your operational efficiency.</p>
+                </div>
+                <div>
+                    <h3><i class="fa-solid fa-sliders"></i> Operational</h3>
+                    <p>Tools like Line Balancing and Sequencing Rules (SPT/EDD) are vital for day-to-day resource optimization.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: Thank You -->
+    <div class="slide-container" style="text-align: center; justify-content: center;">
+        <div class="content-area">
+            <h1 style="font-size: 100px;">Thank You</h1>
+            <div style="margin-top: 40px; display: flex; justify-content: center; gap: 20px;">
+                <div class="tile" style="padding: 15px 30px;">
+                    <i class="fa-solid fa-envelope" style="color: var(--primary); font-size: 24px;"></i>
+                </div>
+                <div class="tile" style="padding: 15px 30px;">
+                    <i class="fa-brands fa-linkedin" style="color: var(--primary); font-size: 24px;"></i>
+                </div>
+                <div class="tile" style="padding: 15px 30px;">
+                    <i class="fa-brands fa-twitter" style="color: var(--primary); font-size: 24px;"></i>
+                </div>
+            </div>
+            <p style="margin-top: 40px; font-size: 22px;">OM Group 2 - Unit 3</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="controls">
+        <div class="nav-btn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></div>
+        <div class="nav-btn" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+    <div class="progress-bar" id="progressBar"></div>
+
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide-container');
+    const progressBar = document.getElementById('progressBar');
+    const wrapper = document.getElementById('wrapper');
+
+    // MOUSE PARALLAX EFFECT
+    document.addEventListener('mousemove', (e) => {
+        const x = (window.innerWidth - e.pageX * 2) / 100;
+        const y = (window.innerHeight - e.pageY * 2) / 100;
+
+        wrapper.style.transform = `rotateY(${x * 0.5}deg) rotateX(${y * 0.5}deg)`;
+        
+        // Also move orbs for depth
+        const orb1 = document.querySelector('.orb-1');
+        const orb2 = document.querySelector('.orb-2');
+        
+        orb1.style.transform = `translate(${x * 2}px, ${y * 2}px)`;
+        orb2.style.transform = `translate(${x * 2.5}px, ${y * 2.5}px)`;
+    });
+
+    function updateSlide() {
+        slides.forEach((slide) => {
+            slide.classList.remove('active');
+            const bars = slide.querySelectorAll('.bar-fill');
+            bars.forEach(bar => bar.style.width = '0%');
+        });
+
+        slides[currentSlide].classList.add('active');
+
+        // Animate Charts
+        const activeBars = slides[currentSlide].querySelectorAll('.bar-fill');
+        setTimeout(() => {
+            activeBars.forEach(bar => {
+                bar.style.width = bar.getAttribute('data-width');
+            });
+        }, 600); 
+
+        // Update Progress
+        const progress = ((currentSlide + 1) / slides.length) * 100;
+        progressBar.style.width = progress + '%';
+    }
+
+    function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            updateSlide();
+        } else {
+            currentSlide = 0; // Loop
+            updateSlide();
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateSlide();
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    updateSlide();
+</script>
+
+</body>
+</html>
